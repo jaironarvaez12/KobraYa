@@ -1,0 +1,169 @@
+/* Diseño compartido de venta de mostrador y cuenta de mesa. */
+.rocco-pos-header--compact {
+    display: grid;
+    grid-template-columns: minmax(140px, .6fr) minmax(250px, 1.2fr) auto;
+    align-items: center;
+    gap: 12px 24px;
+    padding: 12px 18px !important;
+    position: relative !important;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: none;
+    flex: none;
+}
+.rocco-mesa-heading { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.rocco-mesa-heading > div { min-width: 0; }
+.rocco-pos-page--compact .rocco-pos-header--compact .rocco-mesa-heading h1 { font-size: 22px !important; line-height: 1.2; margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rocco-mesa-zone { display: block; color: #64748b; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.rocco-mesa-back { display: grid; place-items: center; flex: none; width: 36px; height: 38px; border: 1px solid #dbe3ee; border-radius: 10px; background: white; color: #475569; font-size: 20px; }
+.rocco-mesa-back:hover { background: #eff6ff; color: #2563eb; }
+.rocco-mesa-back:focus-visible, .rocco-mesa-breakdown summary:focus-visible { outline: 3px solid #bfdbfe; outline-offset: 2px; }
+.rocco-pos-header--compact .rocco-pos-toolbar { display: contents; }
+.rocco-pos-header--compact .rocco-pos-toolbar__fields { display: grid; grid-column: 2; grid-row: 1; grid-template-columns: minmax(0, 1fr) 76px; align-items: start; gap: 12px; }
+.rocco-pos-header--compact .rocco-pos-fields--counter { grid-template-columns: minmax(0, 1fr); }
+.rocco-pos-header--compact .rocco-pos-customer { grid-column: 1 / -1; border: 0; box-shadow: none; margin: 0; padding: 0; min-height: 0; }
+.rocco-pos-header--compact .rocco-pos-field { min-width: 0; width: auto; }
+.rocco-pos-header--compact .rocco-pos-field > label { color: #64748b; font-size: 11px; text-transform: none; letter-spacing: 0; font-weight: 600; margin: 0 0 4px; line-height: 16px; }
+.rocco-field-optional { color: #94a3b8; font-weight: 400; }
+.rocco-pos-header--compact .rocco-pos-field .form-control, .rocco-pos-header--compact .rocco-pos-field .form-select { height: 40px; min-height: 40px !important; padding: 8px 12px; font-size: 13px; }
+.rocco-pos-header--compact .rocco-pos-field--client { display: flex; flex-direction: column; }
+.rocco-pos-header--compact #id_cliente + .select2-container { display: block; height: 40px; }
+.rocco-pos-header--compact #id_cliente + .select2-container .select2-selection--single { position: relative; height: 40px !important; min-height: 40px !important; padding: 4px 8px !important; }
+.rocco-pos-header--compact #id_cliente + .select2-container .select2-selection__rendered { width: 100%; padding-right: 42px !important; font-size: 13px; }
+.rocco-pos-header--compact #id_cliente + .select2-container .select2-selection__clear { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); margin: 0; font-size: 16px; }
+.rocco-pos-header--compact #id_cliente + .select2-container .select2-selection__arrow { height: 40px !important; }
+.rocco-mesa-people input { text-align: center; }
+.rocco-pos-header--compact .rocco-pos-toolbar__actions { grid-column: 3; grid-row: 1; align-items: center; gap: 8px; margin: 0; width: auto; overflow: visible; }
+.rocco-pos-header--compact .rocco-pos-toolbar__actions .btn { min-height: 38px; font-size: 12px; padding: 8px 10px !important; box-shadow: none; }
+.rocco-mesa-external { font-size: 15px; }
+.rocco-mesa-cash__toggle, .rocco-mesa-details-toggle { border: 1px solid #dbe3ee !important; color: #475569 !important; background: white !important; }
+.rocco-mesa-details-toggle[aria-expanded="true"] { color: #2563eb !important; background: #eff6ff !important; }
+.rocco-mesa-note-dot { width: 6px; height: 6px; background: #3882f6; border-radius: 50%; }
+.rocco-mesa-cash .dropdown-menu { padding: 6px; min-width: 170px; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 12px 30px #0f172a12; }
+.rocco-mesa-cash .dropdown-item { padding: 10px 12px; font-size: 13px; border-radius: 7px; }
+.rocco-mesa-details { grid-column: 1 / -1; grid-row: 2; }
+.rocco-mesa-details__fields { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; padding-top: 12px; border-top: 1px solid #edf2f7; }
+.rocco-pos-header--compact .rocco-pos-field--barcode { grid-column: auto; }
+.rocco-pos-page--compact .rocco-pos-card-header { min-height: 52px; padding: 10px 14px; }
+.rocco-pos-page--compact .rocco-pos-card-header h1, .rocco-pos-page--compact .rocco-pos-card-header h2 { font-size: 19px !important; line-height: 1.3; margin: 0; }
+.rocco-pos-page--compact .rocco-pos-card-header__eyebrow { display: none; }
+.rocco-pos-page--compact .rocco-pos-workspace { padding: 12px 16px !important; min-height: 0; }
+.rocco-pos-page--compact .rocco-pos-order__items { min-height: 110px; }
+.rocco-pos-page--compact .rocco-pos-order__items .table-responsive { overflow: auto; overscroll-behavior: contain; }
+.rocco-pos-page--compact .rocco-pos-order__items thead { position: sticky; top: 0; z-index: 1; }
+.rocco-pos-page--compact .rocco-comanda-note { margin-top: 5px; }
+.rocco-pos-page--compact .rocco-comanda-note > span { display: none; }
+.rocco-pos-page--compact .rocco-comanda-note input { height: 34px; min-height: 34px; padding: 5px 9px; }
+.rocco-mesa-payment { flex: none; border-top: 1px solid #e2e8f0; background: white; }
+.rocco-mesa-breakdown { border-bottom: 1px solid #edf2f7; }
+.rocco-mesa-breakdown summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 14px; list-style: none; color: #475569; cursor: pointer; font-size: 12px; }
+.rocco-mesa-breakdown summary::-webkit-details-marker { display: none; }
+.rocco-mesa-breakdown summary > span { font-size: 11px; color: #64748b; }
+.rocco-mesa-breakdown[open] { max-height: min(220px, 30dvh); overflow-y: auto; }
+.rocco-pos-page--compact .rocco-pos-adjustments { padding: 8px 12px; gap: 8px; }
+.rocco-pos-page--compact .rocco-pos-adjustments .form-control, .rocco-pos-page--compact .rocco-pos-adjustments .form-select { height: 34px; min-height: 34px; padding: 5px 8px; }
+.rocco-pos-page--compact .rocco-pos-totals { padding: 8px 14px; border-top: 0; }
+.rocco-pos-page--compact .rocco-pos-totals__grand { margin: 0; padding: 0 !important; border: 0; }
+.rocco-pos-page--compact .rocco-operation-equivalent { margin: 0; padding: 6px 14px; border-radius: 0; font-size: 11px; }
+.rocco-pos-page--compact .rocco-operation-equivalent small { font-size: 10px; }
+.rocco-pos-page--compact .rocco-pos-order__actions { margin: 0; padding: 10px 12px; grid-template-columns: .7fr 1fr 1.2fr 1fr; gap: 6px; }
+.rocco-pos-page--compact .rocco-pos-order__actions:not(:has(#btnEnviarComanda)) { grid-template-columns: .8fr 1fr 1.2fr; }
+.rocco-pos-page--compact .rocco-pos-order__actions .btn { min-height: 38px; padding: 7px 8px; font-size: 12px; }
+.rocco-pos-page--compact .rocco-comanda-feedback { margin: 0; padding: 8px 14px; border: 0; border-radius: 0; font-size: 12px; }
+.rocco-pos-page--compact .rocco-pos-products__body { height: auto; min-height: 0; padding: 12px; }
+.rocco-pos-page--compact .rocco-pos-search { margin-bottom: 10px; }
+.rocco-pos-page--compact .rocco-pos-search .form-label { display: none; }
+.rocco-pos-page--compact .rocco-pos-search input { min-height: 40px; height: 40px; font-size: 13px; }
+.rocco-pos-page--compact .rocco-pos-search small { font-size: 11px; }
+@media (min-width: 992px) and (min-height: 600px) {
+    .rocco-pos-page--compact { height: 100dvh; overflow: hidden; }
+    .rocco-pos-page--compact .dashboard-main { height: 100dvh; min-height: 0; display: flex; flex-direction: column; }
+    .rocco-pos-page--compact .rocco-pos-workspace { flex: 1; min-height: 0; }
+    .rocco-pos-page--compact .rocco-pos-workspace > .row { height: 100%; min-height: 0; margin-top: 0; flex-wrap: nowrap; }
+    .rocco-pos-page--compact .rocco-pos-workspace > .row > div { display: flex; height: 100%; min-height: 0; margin-top: 0; }
+    .rocco-pos-page--compact .rocco-pos-workspace .col-xl-5 { width: 45%; }
+    .rocco-pos-page--compact .rocco-pos-workspace .col-xl-7 { width: 55%; }
+    .rocco-pos-page--compact .rocco-pos-order, .rocco-pos-page--compact .rocco-pos-products { width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column; }
+    .rocco-pos-page--compact .rocco-pos-card-header { flex: none; }
+    .rocco-pos-page--compact .rocco-pos-order__items { flex: 1; min-height: 0; overflow: hidden; }
+    .rocco-pos-page--compact .rocco-pos-order__items .table-responsive { height: 100%; }
+    .rocco-pos-page--compact .rocco-pos-products__body { display: flex; flex-direction: column; flex: 1; overflow: hidden; min-height: 0; }
+    .rocco-pos-page--compact .rocco-pos-search { flex: none; }
+    .rocco-pos-page--compact #grid_articulos { flex: 1; overflow-y: auto; min-height: 0; align-content: start; overscroll-behavior: contain; }
+}
+.rocco-payment-modal .modal-dialog { max-width: 880px; margin: 16px auto; }
+.rocco-payment-modal .modal-content { border: 1px solid #e2e8f0; border-radius: 16px; }
+.rocco-payment-modal .modal-header { padding: 18px 22px; border-bottom: 1px solid #e2e8f0; }
+.rocco-payment-modal .modal-header h2 { font-size: 20px !important; margin: 0 0 4px; }
+.rocco-payment-modal .modal-header p { margin: 0; font-size: 13px; color: #64748b; }
+.rocco-payment-form { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.rocco-payment-modal .modal-body { padding: 20px 22px; overflow-y: auto; }
+.rocco-payment-layout { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(210px, 1fr); gap: 20px; align-items: start; }
+.rocco-payment-layout > * { min-width: 0; }
+.rocco-payment-tools { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 12px; color: #64748b; }
+.rocco-payment-modal #tabla_pagos { margin: 0; }
+.rocco-payment-modal #tabla_pagos th { background: #f8fafc !important; color: #64748b !important; font-size: 11px; padding: 10px !important; letter-spacing: 0; }
+.rocco-payment-modal #tabla_pagos td { padding: 10px 6px !important; font-size: 13px; border-bottom: 1px solid #edf2f7; }
+.rocco-payment-modal .mp-monto { width: 110px; min-height: 38px; height: 38px; font-size: 14px; margin-left: auto; padding: 6px 10px; }
+.rocco-payment-modal .mp-igtf { display: block; color: #64748b; font-size: 10px; line-height: 1.5; text-align: right; margin-top: 4px; }
+.rocco-payment-row-actions { display: flex; align-items: center; justify-content: end; gap: 4px; }
+.rocco-payment-row-actions .btn { font-size: 11px; padding: 6px 8px; min-height: 32px; }
+.rocco-payment-summary { background: #f8fbff; border: 1px solid #dbe5f2; border-radius: 12px; padding: 18px; }
+.rocco-payment-summary > span { display: block; font-size: 12px; color: #64748b; }
+.rocco-payment-summary > strong { display: block; color: #0f172a; font-size: 25px; margin: 5px 0 18px; }
+.rocco-payment-summary > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 13px; color: #64748b; }
+.rocco-payment-summary .rocco-payment-due { font-weight: 600; color: #0f172a; }
+.rocco-payment-empty { padding: 18px; border: 1px dashed #cbd5e1; border-radius: 12px; background: #fafcff; }
+.rocco-payment-empty strong { font-size: 14px; color: #334155; }
+.rocco-payment-empty p, .rocco-payment-hint { font-size: 12px; color: #64748b; line-height: 1.6; margin: 8px 0 12px; }
+.rocco-payment-options { margin-top: 14px; border-top: 1px solid #e2e8f0; }
+.rocco-payment-options summary { display: flex; justify-content: space-between; padding: 13px 0; font-size: 13px; color: #475569; cursor: pointer; list-style: none; }
+.rocco-payment-options summary > span { font-size: 12px; color: #94a3b8; }
+.rocco-payment-options summary::-webkit-details-marker { display: none; }
+.rocco-payment-credit { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0 12px; }
+.rocco-payment-credit label { font-size: 13px; font-weight: 600; }
+.rocco-payment-credit small { display: block; font-size: 11px; color: #64748b; }
+.rocco-payment-credit input { flex: none; margin: 4px 0; width: 18px; height: 18px; }
+.rocco-payment-options #dias_credito { max-width: 150px; }
+.rocco-payment-options textarea { min-height: 65px; }
+.rocco-payment-modal .modal-footer { padding: 14px 22px; gap: 8px; flex: none; border-top: 1px solid #e2e8f0; }
+.rocco-payment-modal .modal-footer .btn { min-height: 40px; font-size: 13px; }
+@media(max-width:767.98px) { .rocco-payment-modal .modal-dialog { margin: 8px; }.rocco-payment-layout { grid-template-columns: 1fr; gap: 12px; }.rocco-payment-summary > strong { margin-bottom: 8px; }.rocco-payment-modal .modal-body { padding: 16px; }.rocco-payment-modal .modal-header { padding: 16px; }.rocco-payment-modal .modal-footer { padding: 12px 16px; }.rocco-payment-row-actions .btn { padding: 5px; font-size: 10px; } }
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .rocco-pos-header--compact { grid-template-columns: 140px minmax(230px, 1fr) auto; gap: 12px; }
+    .rocco-pos-page--compact .rocco-pos-order__actions { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 991.98px) {
+    .rocco-pos-header--compact { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 12px !important; gap: 10px; }
+    .rocco-pos-header--compact .rocco-pos-toolbar__actions { grid-column: 2; grid-row: 1; gap: 5px; }
+    .rocco-pos-header--compact .rocco-pos-toolbar__fields { grid-column: 1 / -1; grid-row: 2; }
+    .rocco-mesa-details { grid-row: 3; }
+    .rocco-mesa-details__fields { grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 8px; }
+    .rocco-mesa-note { grid-column: 1 / -1; }
+    .rocco-pos-page--compact .rocco-pos-workspace { padding: 8px 10px !important; }
+    .rocco-pos-page--compact .rocco-pos-order__items .table-responsive { max-height: 220px; }
+    .rocco-pos-page--compact .rocco-pos-order__actions { grid-template-columns: 1fr 1fr; }
+    .rocco-pos-page--compact .rocco-pos-products__body { max-height: 450px; overflow-y: auto; }
+}
+@media (max-width: 479.98px) {
+    .rocco-mesa-heading { gap: 8px; }
+    .rocco-pos-page--compact .rocco-pos-header--compact .rocco-mesa-heading h1 { font-size: 19px !important; }
+    .rocco-mesa-back { width: 28px; height: 34px; }
+    .rocco-pos-header--compact .rocco-pos-toolbar__actions .btn { font-size: 11px; padding: 7px !important; }
+    .rocco-pos-header--compact .rocco-pos-toolbar__actions > .dropdown:last-child img { width: 28px !important; height: 28px !important; }
+    .rocco-mesa-external { display: none; }
+    .rocco-mesa-details-label, .rocco-mesa-details-toggle .rocco-mesa-note-dot { display: none; }
+    .rocco-pos-header--compact .rocco-mesa-details-toggle { min-width: 30px; font-size: 17px; }
+    .rocco-mesa-details__fields { grid-template-columns: 1fr; }
+    .rocco-pos-page--compact .rocco-pos-card-header h1, .rocco-pos-page--compact .rocco-pos-card-header h2 { font-size: 18px !important; }
+    .rocco-pos-page--compact .rocco-pos-adjustments { grid-template-columns: .7fr 1.4fr 1fr; }
+    .rocco-pos-page--compact .rocco-pos-order__items .table-responsive { max-height: 180px; }
+    .rocco-pos-page--compact #tabla_productos { table-layout: fixed; width: 100%; }
+    .rocco-pos-page--compact #tabla_productos thead th:nth-child(1) { width: 40%; }
+    .rocco-pos-page--compact #tabla_productos thead th:nth-child(2) { width: 16%; }
+    .rocco-pos-page--compact #tabla_productos thead th:nth-child(3), .rocco-pos-page--compact #tabla_productos thead th:nth-child(4) { width: 17%; }
+    .rocco-pos-page--compact #tabla_productos thead th:nth-child(5) { width: 10%; }
+    .rocco-pos-page--compact #tabla_productos :is(th, td) { padding: 8px 5px !important; overflow-wrap: anywhere; }
+    .rocco-pos-page--compact #tabla_productos .qty { width: 42px; min-width: 0; }
+    .rocco-pos-page--compact #tabla_productos .rocco-comanda-note input { min-width: 0; width: 100%; }
+    .rocco-pos-page--compact #tabla_productos .borrar { width: 24px !important; height: 28px !important; padding: 0 !important; }
+}

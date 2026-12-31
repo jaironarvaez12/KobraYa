@@ -1,0 +1,15 @@
+.rocco-sales-page .rocco-sale-actions{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.rocco-sales-page .rocco-sale-actions>.btn{min-height:34px;padding:6px 10px;font-size:12px;box-shadow:none}
+.rocco-sale-print,.rocco-sale-more{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid #dce5f1;border-radius:9px;background:#fff;color:#3882f6;text-decoration:none;cursor:pointer}
+.rocco-sale-print iconify-icon{font-size:18px}.rocco-sale-more{font-size:22px;line-height:1;color:#475569}
+.rocco-sale-print:hover,.rocco-sale-more:hover{background:#edf5ff;border-color:#a9c9f9}
+.rocco-sale-menu{font-size:13px;padding:6px;min-width:210px;border:1px solid #dce5f1;border-radius:12px;box-shadow:0 10px 30px #0f172a1a}
+.rocco-sale-menu .dropdown-item{padding:9px 10px;border-radius:7px}.rocco-sale-menu .dropdown-item:hover{background:#f1f6ff}
+.rocco-sales-page .dt-column-title,.rocco-sales-page #dataTable td{font-size:12px}
+.rocco-sales-page #dataTable td{vertical-align:middle;padding:12px 10px}
+.rocco-sales-page #dataTable th{padding:14px 10px;font-size:10px;letter-spacing:.025em}
+.rocco-sales-page #dataTable td .text-md{font-size:13px!important}
+.rocco-sale-warehouse{display:block;font-size:10px;color:#8592a3;margin-top:2px}
+.rocco-sale-status{display:inline-block;padding:4px 8px;border-radius:6px;font-size:11px;line-height:1.4;white-space:nowrap}
+.rocco-sale-status.is-paid{background:#ecfdf5;color:#087f5b}.rocco-sale-status.is-pending{background:#fff7e8;color:#925b14}
+.rocco-sale-status.is-sale{background:#eef4ff;color:#3863af}.rocco-sale-status.is-cancelled{background:#fff0f1;color:#b43249}

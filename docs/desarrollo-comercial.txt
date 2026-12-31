@@ -1,0 +1,138 @@
+ROCCOCODE — IGTF, PAGOS, KITS, GASTOS Y MARKETING
+Implementación: 16/11/2026
+
+USO
+
+1. IGTF
+   Configuración → Configuración operativa: habilitar percepción y definir alícuota.
+   Configuración → Métodos de pago: marcar los métodos sujetos.
+   Deshabilitado inicialmente: no modifica cobros ni documentos históricos.
+   Confirmar la condición fiscal y los métodos que correspondan antes de habilitarlo.
+   Los importes de cada método se ingresan como parte aplicada a la venta; el IGTF
+   correspondiente se agrega al cobro. Se muestra la suma antes de confirmar.
+   El servidor calcula y guarda base, porcentaje e impuesto en venta y pagos.
+   Se incluye en pedidos web, abonos por cobrar, comprobantes y facturas generadas.
+   Un abono reduce solamente el principal: el impuesto se cobra adicionalmente.
+   Facturar una venta conserva sus importes y no duplica el ingreso bancario.
+   No se considera el IGTF como venta neta o ganancia.
+   La configuración no sustituye la habilitación ante SENIAT ni un proveedor fiscal.
+
+2. Pagos combinados
+   Punto de venta → Cobrar: distribuir la venta entre los métodos disponibles.
+   Se muestran lo aplicado, IGTF y cobro de cada método, saldo pendiente y cambio.
+   Solo el efectivo admite excedentes para cambio. Los métodos bancarios no pueden
+   superar el saldo. No se admiten métodos duplicados, negativos o de otra sucursal.
+   Los importes se expresan en la moneda de la operación; no se implementó un
+   cambio de moneda diferente para cada método dentro del mismo cobro.
+
+3. Productos compuestos
+   Inventario → Productos → Nuevo/Editar → Tipo: Producto compuesto / kit.
+   Agregar componentes físicos y cantidad por unidad de kit. Precio propio al
+   detal y al mayor; costo derivado de las piezas, conservado al vender.
+   El kit no tiene stock propio: la disponibilidad depende del componente limitante
+   y descuenta reservas vigentes. Comprar/recibir las piezas, no el kit virtual.
+   Venta POS y confirmación web descuentan componentes; la factura directa también
+   admite kits. Los pedidos manuales en preparación conservan su flujo anterior.
+   Anular POS/web repone la composición que se consumió originalmente, incluso
+   si la receta se modificó después. Quedan movimientos auditables por pieza.
+   Los pedidos web pendientes reservan componentes, sin descontar stock físico.
+   No puede cambiarse la receta con reservas web pendientes. Se permiten ediciones
+   que conservan la misma composición. No se admiten kits anidados o servicios como
+   componentes. Retirar primero una pieza de las recetas para cambiar su tipo.
+
+4. Gastos
+   Finanzas → Gastos: registrar un gasto fijo puntual o variable como pendiente.
+   Crear plantillas mensuales y generar pendientes del mes elegido, sin duplicados.
+   El día 31 se ajusta al último día de los meses cortos. Editar una plantilla no
+   modifica los gastos ya generados. Puede desactivarse para meses siguientes.
+   Pagar desde cuenta bancaria, caja chica o como pago externo de solo registro.
+   Banco/caja deben usar la moneda del gasto. Se respetan saldo y límite de egreso.
+   Anular conserva el historial y revierte el pago original una sola vez.
+   No registrar de nuevo el mismo gasto como egreso manual de banco/caja chica.
+   Los informes de rentabilidad muestran gastos y resultado operativo estimado
+   por moneda; incluyen pendientes por fecha de registro. No se distribuyen gastos
+   generales entre artículos. Los CSV/PDF incluyen el resumen de gastos.
+   Las plantillas no se generan ni se pagan automáticamente mediante un cron.
+
+5. Marketing
+   Marketing → Clientes y campañas: buscar clientes y registrar seguimientos.
+   Etapas, etiquetas, próximo contacto y autorización expresa para comunicaciones.
+   Registrar conversaciones por llamada, WhatsApp, email, presencial u otro canal.
+   Preparar campañas por canal, etapa, etiqueta y días sin compra POS registrada.
+   Revisar audiencia antes de prepararla. Solo clientes activos y autorizados con
+   contacto válido. Exportación CSV y registro manual de contactado/excluido.
+   Revocar autorización excluye al cliente incluso de exportaciones posteriores
+   de una campaña ya preparada. Los datos quedan aislados por sucursal.
+   No se enviaron mensajes, no se conectaron plataformas de envío masivo.
+   No se exige ni se presume consentimiento para clientes preexistentes.
+   Usuarios → Roles y permisos: asignar acceso a Marketing y sus acciones.
+
+PERSISTENCIA Y SEGURIDAD
+
+Migraciones aplicadas, sin borrar datos existentes:
+ database/migrations/2026_11_15_000100_add_igtf_compuestos_gastos_marketing.php
+ database/migrations/2026_11_15_000200_habilitar_permiso_marketing.php
+
+Tablas nuevas: componentes_productos, consumos_compuestos, gastos_fijos,
+ gastos_operativos, perfiles_clientes_crm, seguimientos_clientes,
+ campanas_marketing y destinatarios_campana.
+Campos adicionales: configuración/métodos IGTF y snapshots en ventas, facturas,
+ pedidos web, pagos y movimientos de cartera.
+Permiso nuevo marketing.operar; Gastos reutiliza los permisos de Finanzas.
+Rutas protegidas por autenticación, licencia, permisos de acción y sucursal activa.
+No se modificaron contraseñas, suscripciones ni datos fiscales históricos.
+Operaciones financieras atómicas, bloqueo de registros e historial de reversos.
+
+ARCHIVOS PRINCIPALES
+
+Servicios:
+ app/Services/ImpuestoIgtf.php
+ app/Services/ProductosCompuestos.php
+ app/Services/GestionGastos.php
+ app/Services/GestionMarketing.php
+ app/Services/GestionPedidosWeb.php
+ app/Services/GestionCartera.php
+ app/Services/ControlCajas.php
+ app/Services/CostoHistoricoVenta.php
+ app/Services/ReporteRentabilidad.php
+ app/Services/PermisosModulos.php
+ app/Services/Fiscal/GestorDocumentosFiscales.php
+Controladores nuevos: GastosController y MarketingController.
+Controladores integrados: PuntoVenta, Articulos, MetodosPagos, Pedidos, Facturas,
+ ConfiguracionOperativa, TiendaPublica y ReportesRentabilidad.
+Modelos nuevos: GastoFijo, GastoOperativo, PerfilClienteCrm y CampanaMarketing.
+Modelos de artículos, configuración, métodos, ventas, facturas y pagos adaptados.
+ app/Actions/Inventario/ConfirmarRecepcionCompra.php
+ app/Http/Middleware/EnsureRecursosTienda.php
+FormRequests: artículos, configuración operativa y métodos de pago.
+ routes/web.php
+ resources/views/Gastos/*
+ resources/views/Marketing/*
+ resources/views/Articulos/componentes.blade.php y formularios de producto
+ resources/views/components/aviso-igtf-cobro.blade.php
+ Formularios de cobro, comprobantes, cartera y tienda pública
+ resources/views/Reportes/rentabilidad/*
+ resources/views/menus/menulat.blade.php
+ resources/views/layouts/master.blade.php
+ public/assets/css/roccocode-theme.css
+ public/assets/js/PuntoVenta.js
+ public/assets/js/producto-formulario.js
+ public/assets/js/storefront.js
+ database/seeders/RolesAndPermissionsSeeder.php
+ tests/Feature/ComercialAmpliadoTest.php
+
+VALIDACIÓN
+
+Suite completa final del ERP: 123 pruebas aprobadas, 1266 comprobaciones.
+Escenarios nuevos: IGTF parcial, cambio, pagos negativos/duplicados, banco real,
+ separación de ingresos/impuestos, abono y reverso, kits compartiendo piezas,
+ reservas web, costos históricos, cancelaciones con receta original, edición de
+ componentes, generación mensual sin duplicados, pagos de gastos y anulación,
+ caja chica, resultado operativo, permisos, aislamiento y consentimiento revocado.
+Comprobación adicional de facturación y reportes: 21 pruebas aprobadas.
+Consultas ejecutadas en MySQL real sin insertar datos empresariales de prueba.
+326 archivos PHP analizados sintácticamente. Plantillas Blade compiladas.
+Revisión en Chrome de Gastos y Marketing a 390 px y 1440 px, sin desbordamiento
+horizontal de la página. Las tablas mantienen desplazamiento interno.
+JavaScript real del catálogo ejecutado en Chrome: 100,00 + IGTF 3,00 = 103,00.
+Las capturas de revisión usaron datos ficticios, no registros guardados en el ERP.

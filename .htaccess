@@ -1,0 +1,29 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+    # Las rutas relativas permiten instalar el ERP en su propio dominio.
+
+    # El proyecto se ejecuta desde esta carpeta en XAMPP. Los recursos públicos
+    # siguen almacenados en /public para conservar la estructura de Laravel.
+    RewriteRule ^(assets|build|images|libraries)(/.*)?$ public/$1$2 [L]
+    RewriteRule ^(favicon\.ico|robots\.txt)$ public/$1 [L]
+
+    # Evita que Apache publique código, configuración o dependencias del proyecto.
+    RewriteRule ^(?:app|bootstrap|config|database|git|node_modules|resources|routes|storage|tests|vendor|wowdash-admin)(?:/|$) - [F,L,NC]
+    RewriteRule ^(?:\.env|\.git|artisan|composer\.(?:json|lock)|package(?:-lock)?\.json|phpunit\.xml|vite\.config\.js)$ - [F,L,NC]
+
+    # Conserva las cabeceras usadas por autenticación y peticiones AJAX.
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Todas las rutas de la aplicación pasan por el front controller de Laravel.
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>

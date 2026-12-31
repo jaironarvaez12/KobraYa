@@ -1,0 +1,72 @@
+Moneda del negocio — corrección del 16/11/2026
+
+Configuración → Monedas → Hacer principal.
+
+La moneda principal es ahora la moneda utilizada para cargar el costo y los
+precios al detal y al mayor. Cambiar de Bs. a USD convierte los cinco importes
+del catálogo con la tasa BCV registrada: precio, costo y tarifas existentes.
+No se limita a cambiar el símbolo. Un precio guardado en USD queda fijo en USD;
+su equivalente en Bs. varía con las siguientes tasas BCV registradas.
+
+Los formularios de crear y editar productos muestran el equivalente de costo,
+detal y mayor al escribir. Incluyen la tasa y su fecha valor. La calculadora de
+ganancia actualiza el precio y el equivalente juntos. Las cifras unitarias
+convertidas conservan hasta seis decimales para evitar pérdidas por redondeo.
+
+El POS y los formularios de compra/venta muestran el equivalente del total.
+Las compras permiten elegir otra moneda explícitamente. La tienda web conserva
+su moneda de publicación configurada y convierte desde el catálogo según ella.
+Las cuentas bancarias y cajas conservan su moneda propia y sus saldos.
+
+Las ventas, facturas y compras emitidas mantienen moneda, importes y tasa
+histórica. Cambiar la moneda principal no los convierte ni reescribe. Los
+comprobantes del POS y los PDF ajustados utilizan la moneda del documento.
+Los pedidos web pendientes conservan sus importes ya registrados.
+
+El cambio necesita una tasa BCV cuando ya hay productos que convertir.
+Si no hay una cotización válida, se rechaza sin modificar moneda ni precios.
+Los formularios de producto abiertos con la denominación anterior deben
+recargarse; el servidor impide guardarlos en la moneda equivocada.
+
+Respaldo y trazabilidad:
+ - cambios_moneda_catalogo: sucursal, moneda anterior/nueva, factor, tasa, fecha,
+   cantidad de artículos y usuario responsable cuando se realiza desde el ERP.
+ - cambios_moneda_catalogo_precios: importes anteriores y nuevos por artículo.
+ - La normalización inicial desde consola queda registrada como operación del
+   sistema (responsable nulo). No afecta documentos ni saldos de la empresa.
+
+Implementación:
+ app/Services/MonedaDelNegocio.php
+ app/Http/Controllers/MonedasController.php
+ app/Http/Controllers/ArticulosController.php
+ app/Http/Controllers/PuntoVentaController.php
+ app/Http/Requests/ArticulosCreateRequest.php
+ app/Services/GestionPedidosWeb.php
+ app/Console/Commands/UnificarMonedaCatalogo.php
+ database/migrations/2026_11_16_000100_auditar_conversiones_moneda_catalogo.php
+ resources/views/Articulos/{ArticuloCreate,ArticuloEditSimple,equivalentes-bcv,componentes}.blade.php
+ resources/views/components/equivalente-operacion.blade.php
+ Formularios de compras/ventas y comprobantes históricos
+ public/assets/js/producto-formulario.js
+ public/assets/css/roccocode-theme.css
+ tests/Feature/MonedaGlobalTest.php
+ tests/Feature/StorefrontTest.php
+
+Comando de transición:
+ php artisan monedas:unificar-catalogo
+   Solo diagnóstico, sin modificar datos.
+ php artisan monedas:unificar-catalogo --aplicar --tienda=ID
+   Convierte con respaldo únicamente esa sucursal.
+ Sin --tienda, aplica a los catálogos que difieren de su principal configurada.
+ Repetirlo no convierte de nuevo los catálogos que ya están alineados.
+
+Validación:
+ - Suite completa: 129 pruebas aprobadas (1336 comprobaciones).
+ - Comprobación de aislamiento entre sucursales, conversión VES/USD y retorno,
+   respaldo de importes, falta de tasa, formularios desactualizados, precisión,
+   precio USD fijo ante nuevos valores del BCV y equivalentes de la tienda web.
+ - Revisión funcional en Chrome: formularios reales en USD y VES, equivalencia
+   al escribir y al calcular ganancia, escritorio y móvil sin desbordamiento.
+ - Normalización del catálogo existente aplicada con copias de cada precio.
+ - Verificación mediante huellas de datos: ventas, facturas, existencias,
+   reservas, saldos y movimientos bancarios permanecieron idénticos.

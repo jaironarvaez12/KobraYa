@@ -1,0 +1,59 @@
+.rocco-ticket-modal .modal-dialog{max-width:440px;margin:20px auto}
+.rocco-ticket-modal .modal-content{overflow:hidden;border:1px solid #dce5f1;border-radius:20px}
+.rocco-ticket-modal .modal-header{padding:18px 22px;align-items:center}
+.rocco-ticket-modal .modal-title{font-size:18px;line-height:1.3;font-weight:700;margin:0}
+.rocco-ticket-modal .modal-header p{font-size:12px;color:#66758b;margin:4px 0 0}
+.rocco-ticket-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;border-bottom:1px solid #e6edf5;background:#fff}
+.rocco-ticket-toolbar label{font-size:13px;font-weight:600;margin:0}
+.rocco-ticket-toolbar .form-select{width:104px;min-height:36px;padding:6px 30px 6px 12px;font-size:13px}
+.rocco-ticket-modal .rocco-ticket-preview{padding:20px 12px;background:#edf1f6;overflow:auto}
+.rocco-ticket-help{padding:12px 22px;background:#fff;color:#64748b;font-size:11px;line-height:1.5;border-top:1px solid #e6edf5}
+.rocco-ticket-modal .modal-footer{padding:14px 22px;gap:8px}
+.rocco-ticket-modal .modal-footer .btn{font-size:13px;min-height:40px;margin:0}
+.rocco-thermal-ticket{--ticket-width:80mm;width:var(--ticket-width);max-width:100%;box-sizing:border-box;margin:0 auto;padding:5mm 4mm;background:white;color:#000;font:12px/1.4 Arial,Helvetica,sans-serif;box-shadow:0 3px 16px #1c2e4512;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.rocco-thermal-ticket *{box-sizing:border-box;color:inherit}
+.rocco-thermal-ticket p,.rocco-thermal-ticket h3{margin:0}
+.rocco-thermal-ticket h3{font-family:inherit;font-size:11px!important;line-height:1.4;font-weight:700;letter-spacing:.03em}
+.thermal-heading{text-align:center}
+.thermal-store{display:block;font-size:18px;line-height:1.3;margin-bottom:5px}
+.thermal-section{border-top:1px dashed #555;margin-top:10px;padding-top:10px}
+.thermal-number{display:block;font-size:15px;margin:4px 0}
+.thermal-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:3px 0}
+.thermal-line> :first-child{min-width:0}
+.thermal-line> :last-child{flex-shrink:0;text-align:right}
+.thermal-label{font-size:10px;margin-bottom:8px}
+.thermal-item{break-inside:avoid;margin:0 0 9px}
+.thermal-item>strong{display:block;font-size:12px;line-height:1.35}
+.thermal-total{font-size:16px;line-height:1.4;border-top:1px solid #000;padding-top:7px;margin-top:8px}
+.thermal-equivalent{font-size:10px;line-height:1.5;padding-top:5px}
+.thermal-heading small{font-size:10px}
+.rocco-thermal-ticket[data-roll="58"]{padding:4mm 3mm;font-size:11px}
+.rocco-thermal-ticket[data-roll="58"] .thermal-store{font-size:16px}
+.rocco-thermal-ticket[data-roll="58"] .thermal-total{font-size:13px}
+.rocco-thermal-ticket[data-roll="58"] .thermal-number{font-size:13px}
+.rocco-thermal-ticket[data-roll="58"] .thermal-line{gap:6px}
+.thermal-print-page{margin:0;padding:0;background:white}
+.rocco-ticket-page{margin:0;background:#f3f6fb;color:#101c31;font:14px/1.5 Arial,Helvetica,sans-serif}
+.rocco-ticket-page__topbar{max-width:840px;margin:24px auto 0;padding:20px 24px;background:white;border:1px solid #dce5f1;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-sizing:border-box}
+.rocco-ticket-page__eyebrow{font-size:11px;letter-spacing:.08em;color:#3882f6;font-weight:700;text-transform:uppercase}
+.rocco-ticket-page__topbar h1{font-size:21px;line-height:1.3;margin:4px 0}
+.rocco-ticket-page__topbar p{font-size:12px;color:#64748b;margin:0}
+.rocco-ticket-page__controls{display:flex;gap:9px;align-items:center;white-space:nowrap}
+.rocco-ticket-page__controls label{font-size:12px;color:#64748b}
+.rocco-ticket-page__controls select{padding:9px 8px;border:1px solid #d5deec;border-radius:9px;background:white;color:#1e293b;font:inherit}
+.rocco-ticket-page__controls .btn{padding:11px 16px;border:0;border-radius:10px;background:linear-gradient(110deg,#16c8dd,#8056fa);color:white;font-size:13px;font-weight:700;cursor:pointer}
+.rocco-ticket-page__controls .btn:disabled{opacity:.55;cursor:wait}
+.rocco-ticket-page__paper{padding:24px 12px 12px}
+.rocco-ticket-page__help{max-width:500px;padding:0 18px 24px;margin:0 auto;color:#64748b;text-align:center;font-size:11px}
+@media(max-width:600px){.rocco-ticket-page__topbar{margin:12px;padding:16px;flex-direction:column;align-items:flex-start;gap:14px}.rocco-ticket-page__controls{width:100%;flex-wrap:wrap}.rocco-ticket-page__controls .btn{margin-left:auto}}
+@media(max-width:480px){.rocco-ticket-modal .modal-dialog{margin:10px}.rocco-ticket-modal .modal-header,.rocco-ticket-toolbar{padding:14px 16px}.rocco-ticket-modal .rocco-ticket-preview{padding:14px 8px}}
+@media print{
+    @page{margin:0}
+    html,body.thermal-print-page{margin:0!important;padding:0!important;height:auto!important;overflow:visible!important;background:white!important}
+    .thermal-print-page .rocco-thermal-ticket{max-width:none;margin:0;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    .thermal-item,.thermal-totals,.thermal-heading{break-inside:avoid}
+    .rocco-ticket-page{margin:0;padding:0;background:white}
+    .rocco-ticket-page__topbar,.rocco-ticket-page__help{display:none}
+    .rocco-ticket-page__paper{padding:0}
+    .rocco-ticket-page .rocco-thermal-ticket{margin:0;max-width:none;box-shadow:none}
+}

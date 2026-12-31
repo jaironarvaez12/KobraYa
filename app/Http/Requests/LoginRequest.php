@@ -1,0 +1,46 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class LoginRequest extends FormRequest
+{
+    protected function prepareForValidation(): void
+    {
+        $correo = $this->input('email');
+        if (is_string($correo)) {
+            $this->merge(['email' => strtoupper(trim($correo))]);
+        }
+    }
+
+    /**
+     * Determine if the user is authorized to make this request.
+     *
+     * @return bool
+     */
+    public function authorize()
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, mixed>
+     */
+    public function rules()
+    {
+        return [
+            'email' => 'required|exists:users,email',
+            'password' => 'required'                                 
+        ];
+    }
+
+    public function messages()
+    {
+        return [
+            'email.exists' => 'El usuario ingresado no se encuentra registrado.',
+        ];
+    }
+}
