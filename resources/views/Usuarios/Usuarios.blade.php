@@ -20,7 +20,7 @@
         </a>
     </x-operacion-encabezado>
     @if(auth()->user()->esSuperadministrador())
-        <div class="alert rocco-info-banner mb-24">Estás viendo el equipo de la empresa activa. <a href="{{ route('plataforma.usuarios.index') }}">Ver todos los usuarios de la plataforma →</a></div>
+        <div class="alert rocco-info-banner mb-24">Estás viendo el equipo de la empresa activa. <a href="{{ route('usuarios.index') }}">Ver todos los usuarios de la plataforma →</a></div>
     @else
         <p class="text-secondary-light text-sm mb-20">Tu administración se aplica a la empresa activa y sus usuarios autorizados.</p>
     @endif

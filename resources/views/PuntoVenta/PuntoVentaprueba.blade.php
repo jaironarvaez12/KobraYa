@@ -8,8 +8,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="csrf-token" content="{{ csrf_token() }}">
 
-<title>{{config('app.name')}} - PUNTO DE VENTA </title>
- <link rel="icon" type="image/png" href="{{ asset('assets/images/roccocode-brand.png') }}">
+<title>Punto de venta · KobraYa</title>
+ <link rel="icon" type="image/svg+xml" href="{{ asset('assets/images/kobraya/simbolo.svg') }}">
 
 <!-- remix icon font css  -->
 <link rel="stylesheet" href="{{ asset('assets/css/remixicon.css') }}">
@@ -41,7 +41,8 @@
 <link rel="stylesheet" href="{{ asset('assets/css/lib/audioplayer.css') }}">
 <!-- main css -->
 <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
-<link rel="stylesheet" href="{{ asset('assets/css/roccocode-theme.css') }}?v={{ filemtime(public_path('assets/css/roccocode-theme.css')) }}">
+<link rel="stylesheet" href="{{ asset('assets/css/kobraya-theme.css') }}?v={{ filemtime(public_path('assets/css/kobraya-theme.css')) }}">
+<link rel="stylesheet" href="{{ asset('assets/css/kobraya-identidad.css') }}?v={{ filemtime(public_path('assets/css/kobraya-identidad.css')) }}">
 <link rel="stylesheet" href="{{ asset('assets/factura/css/style.css') }}">
 <style>
   .dashboard-main{

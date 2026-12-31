@@ -20,6 +20,8 @@ class UsuariosController extends Controller
 {
     public function index(Request $request): View
     {
+        abort_unless($request->user()?->esSuperadministrador(), 403);
+        $desdeErp = ! $request->routeIs('plataforma.*');
         $filtros = $request->validate([
             'buscar' => ['nullable', 'string', 'max:150'],
             'empresa' => ['nullable', 'integer', 'exists:empresas,id_empresa'],
@@ -40,7 +42,7 @@ class UsuariosController extends Controller
         }
         $usuarios = $consulta->orderBy('name')->orderBy('id')->paginate(20)->withQueryString();
         $empresas = EmpresasModel::orderBy('nombre')->get(['id_empresa', 'nombre']);
-        return view('saas.usuarios.index', compact('usuarios', 'empresas'));
+        return view('saas.usuarios.index', compact('usuarios', 'empresas', 'desdeErp'));
     }
 
     public function store(Request $request, TiendasModel $tienda): RedirectResponse

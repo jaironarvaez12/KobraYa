@@ -37,8 +37,8 @@
 .rocco-mesa-external { font-size: 15px; }
 .rocco-mesa-cash__toggle, .rocco-mesa-details-toggle { border: 1px solid #dbe3ee !important; color: #475569 !important; background: white !important; }
 .rocco-mesa-details-toggle[aria-expanded="true"] { color: #2563eb !important; background: #eff6ff !important; }
-.rocco-mesa-note-dot { width: 6px; height: 6px; background: #3882f6; border-radius: 50%; }
-.rocco-mesa-cash .dropdown-menu { padding: 6px; min-width: 170px; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 12px 30px #0f172a12; }
+.rocco-mesa-note-dot { width: 6px; height: 6px; background: #0066ff; border-radius: 50%; }
+.rocco-mesa-cash .dropdown-menu { padding: 6px; min-width: 170px; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 12px 30px #0a1f4412; }
 .rocco-mesa-cash .dropdown-item { padding: 10px 12px; font-size: 13px; border-radius: 7px; }
 .rocco-mesa-details { grid-column: 1 / -1; grid-row: 2; }
 .rocco-mesa-details__fields { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; padding-top: 12px; border-top: 1px solid #edf2f7; }
@@ -109,9 +109,9 @@
 .rocco-payment-row-actions .btn { font-size: 11px; padding: 6px 8px; min-height: 32px; }
 .rocco-payment-summary { background: #f8fbff; border: 1px solid #dbe5f2; border-radius: 12px; padding: 18px; }
 .rocco-payment-summary > span { display: block; font-size: 12px; color: #64748b; }
-.rocco-payment-summary > strong { display: block; color: #0f172a; font-size: 25px; margin: 5px 0 18px; }
+.rocco-payment-summary > strong { display: block; color: #0a1f44; font-size: 25px; margin: 5px 0 18px; }
 .rocco-payment-summary > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 13px; color: #64748b; }
-.rocco-payment-summary .rocco-payment-due { font-weight: 600; color: #0f172a; }
+.rocco-payment-summary .rocco-payment-due { font-weight: 600; color: #0a1f44; }
 .rocco-payment-empty { padding: 18px; border: 1px dashed #cbd5e1; border-radius: 12px; background: #fafcff; }
 .rocco-payment-empty strong { font-size: 14px; color: #334155; }
 .rocco-payment-empty p, .rocco-payment-hint { font-size: 12px; color: #64748b; line-height: 1.6; margin: 8px 0 12px; }

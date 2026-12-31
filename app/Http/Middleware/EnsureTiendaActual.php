@@ -3,7 +3,6 @@
 namespace App\Http\Middleware;
 
 use App\Models\TiendasModel;
-use App\Models\Usuarios_TiendasModel;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -22,9 +21,8 @@ class EnsureTiendaActual
         }
 
         // Tiendas del usuario
-        $tiendasUsuario = Usuarios_TiendasModel::where('id_usuario', Auth::id())
-            ->where('activo', 'SI')
-            ->pluck('id_tienda')
+        $tiendasUsuario = TiendasModel::asignadasA($request->user())
+            ->orderBy('id_tienda')->pluck('id_tienda')
             ->map(fn ($id) => (string) $id);
 
         if ($tiendasUsuario->isEmpty()) {

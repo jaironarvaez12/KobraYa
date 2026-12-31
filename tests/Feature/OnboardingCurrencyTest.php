@@ -116,7 +116,7 @@ class OnboardingCurrencyTest extends TestCase
 
         $correo = Mail::mailer()->getSymfonyTransport()->messages()->sole()->getOriginalMessage();
         $this->assertSame('duena@negocio.test', $correo->getTo()[0]->getAddress());
-        $this->assertSame('Tu cuenta de Roccocode está lista', $correo->getSubject());
+        $this->assertSame('Tu cuenta de KobraYa está lista', $correo->getSubject());
         $this->assertStringContainsString(route('login'), $correo->getHtmlBody());
         $this->assertStringNotContainsString('ClaveSegura2026!', $correo->getTextBody());
 

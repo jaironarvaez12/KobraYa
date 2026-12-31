@@ -76,7 +76,7 @@
       'icon' => 'solar:users-group-rounded-outline',
       'matches' => ['usuarios.*', 'roles.*', 'permisos.*'],
       'items' => [
-        ['route' => 'usuarios.index', 'label' => 'Lista de usuarios', 'match' => 'usuarios.index', 'matches' => ['usuarios.create', 'usuarios.edit', 'usuarios.show']],
+        ['route' => 'usuarios.index', 'label' => Auth::user()->esSuperadministrador() ? 'Todos los usuarios' : 'Lista de usuarios', 'match' => 'usuarios.index', 'matches' => ['usuarios.create', 'usuarios.edit', 'usuarios.show']],
         ['route' => 'usuarios.roles', 'label' => 'Roles y permisos', 'match' => 'usuarios.roles'],
       ],
     ],
@@ -133,9 +133,6 @@
     'Operación' => ['Ventas', 'Inventario', 'Compras', 'Finanzas', 'Marketing', 'Reportes'],
     'Administración' => ['Tienda en línea', 'Configuración', 'Usuarios'],
   ];
-  $logoTienda = isset($tiendaMarca) && $tiendaMarca?->imagen
-      ? (str_starts_with($tiendaMarca->imagen, 'tenant-branding/') ? route('tienda.marca.archivo', 'logo') : asset($tiendaMarca->imagen))
-      : asset('assets/images/roccocode-brand.png');
 @endphp
 
 <aside class="sidebar" aria-label="Navegación principal">
@@ -144,13 +141,7 @@
   </button>
 
   <div class="rocco-sidebar-header">
-    <a href="{{ route('inicio') }}" class="sidebar-logo rocco-sidebar-brand" aria-label="Ir al panel principal de {{ $tiendaMarca?->nombre ?? 'Roccocode' }}">
-      <img src="{{ $logoTienda }}" alt="Logo de {{ $tiendaMarca?->nombre ?? 'Roccocode' }}" class="rocco-sidebar-brand__mark">
-      <span class="rocco-sidebar-brand__copy">
-        <span class="rocco-sidebar-brand__name">{{ $tiendaMarca?->nombre ?? 'Roccocode' }}</span>
-        <span class="rocco-sidebar-brand__tagline">Gestión empresarial</span>
-      </span>
-    </a>
+    <a href="{{ route('inicio') }}" class="sidebar-logo rocco-sidebar-brand" aria-label="KobraYa · Ir al inicio"><x-marca-kobraya variante="clara" :lema="true" /></a>
   </div>
 
   @auth
@@ -158,7 +149,7 @@
       <div class="panel-primary rocco-store-panel">
         <form method="POST" action="{{ route('cambiar.tienda') }}" class="w-100">
           @csrf
-          <label for="tienda_id">Sucursal activa</label>
+          <label for="tienda_id">{{ Auth::user()->esSuperadministrador() ? 'Todos los negocios · Sucursal activa' : 'Sucursal activa' }}</label>
           @if($empresaMarca ?? null)
             <small class="d-block text-white mb-2">{{ $empresaMarca->nombre }}</small>
           @endif
@@ -181,6 +172,11 @@
 
   <div class="sidebar-menu-area">
     <ul class="sidebar-menu" id="sidebar-menu">
+      @if(Auth::user()->esSuperadministrador())
+        <li class="rocco-sidebar-section-label" aria-hidden="true">Administración global</li>
+        <li><a href="{{ route('plataforma.inicio') }}"><iconify-icon icon="solar:shield-user-outline" class="menu-icon" aria-hidden="true"></iconify-icon><span>Panel de plataforma</span></a></li>
+        <li><a href="{{ route('plataforma.tiendas.index') }}"><iconify-icon icon="solar:buildings-2-outline" class="menu-icon" aria-hidden="true"></iconify-icon><span>Todas las tiendas y locales</span></a></li>
+      @endif
       <li class="rocco-sidebar-section-label" aria-hidden="true">Operación</li>
       <li class="rocco-sidebar-home">
         <a href="{{ route('inicio') }}" class="{{ request()->routeIs('inicio') ? 'active-page' : '' }}" @if(request()->routeIs('inicio')) aria-current="page" @endif>

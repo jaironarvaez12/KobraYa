@@ -15,6 +15,12 @@ class EnsureSuscripcionVigente
 
     public function handle(Request $request, Closure $next)
     {
+        // La administración de plataforma puede revisar incluso negocios suspendidos.
+        // Esta excepción no cambia la licencia ni los permisos de sus usuarios.
+        if ($request->user()?->esSuperadministrador()) {
+            return $next($request);
+        }
+
         if ($request->routeIs([
             'licencia.vencida', 'logout', 'cambiar.tienda', 'tienda.seleccionar',
             'tienda.marca.archivo', 'login', 'password.*',

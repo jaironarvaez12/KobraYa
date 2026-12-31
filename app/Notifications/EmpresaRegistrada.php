@@ -17,11 +17,11 @@ class EmpresaRegistrada extends Notification
         $login = rtrim(config('app.url'), '/').route('login', absolute: false);
 
         return (new MailMessage)
-            ->subject('Tu cuenta de Roccocode está lista')
-            ->greeting('Bienvenido a Roccocode')
+            ->subject('Tu cuenta de KobraYa está lista')
+            ->greeting('Bienvenido a KobraYa')
             ->line('Registraste correctamente la cuenta de tu empresa.')
             ->line('Puedes entrar con el correo de acceso y la contraseña que elegiste al registrarte.')
             ->action('Iniciar sesión', $login)
-            ->salutation('El equipo de Roccocode');
+            ->salutation('El equipo de KobraYa · Desarrollado por Roccocode');
     }
 }

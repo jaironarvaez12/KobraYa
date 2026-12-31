@@ -4,7 +4,7 @@
     const numero = new Intl.NumberFormat('es-VE', { maximumFractionDigits: 2 });
     const base = {
         chart: { height: 280, fontFamily: 'Inter, sans-serif', toolbar: { show: false }, animations: { enabled: !window.matchMedia('(prefers-reduced-motion: reduce)').matches } },
-        colors: ['#3882F6', '#0d9488'],
+        colors: ['#0066FF', '#0d9488'],
         dataLabels: { enabled: false },
         stroke: { width: [0, 3], curve: 'straight' },
         plotOptions: { bar: { borderRadius: 4, columnWidth: '45%' } },

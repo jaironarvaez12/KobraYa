@@ -6,13 +6,13 @@
   
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ $tiendaMarca?->nombre ?? config('app.name') }} - @yield('titulo')</title>
+<title>@yield('titulo') · KobraYa{{ $tiendaMarca?->nombre ? ' · '.$tiendaMarca->nombre : '' }}</title>
 @php
   $faviconTienda = isset($tiendaMarca) && $tiendaMarca?->favicon
       ? (str_starts_with($tiendaMarca->favicon, 'tenant-branding/') ? route('tienda.marca.archivo', 'favicon') : asset($tiendaMarca->favicon))
-      : asset('assets/images/roccocode-brand.png');
+      : asset('assets/images/kobraya/simbolo.svg');
 @endphp
-<link rel="icon" type="image/png" href="{{ $faviconTienda }}">
+<link rel="icon" href="{{ $faviconTienda }}">
 
 <!-- remix icon font css  -->
 <link rel="stylesheet" href="{{ asset('assets/css/remixicon.css') }}">
@@ -44,7 +44,8 @@
 <link rel="stylesheet" href="{{ asset('assets/css/lib/audioplayer.css') }}">
 <!-- main css -->
 <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
-<link rel="stylesheet" href="{{ asset('assets/css/roccocode-theme.css') }}?v={{ filemtime(public_path('assets/css/roccocode-theme.css')) }}">
+<link rel="stylesheet" href="{{ asset('assets/css/kobraya-theme.css') }}?v={{ filemtime(public_path('assets/css/kobraya-theme.css')) }}">
+<link rel="stylesheet" href="{{ asset('assets/css/kobraya-identidad.css') }}?v={{ filemtime(public_path('assets/css/kobraya-identidad.css')) }}">
 </head>
 <style>
 /* Contenedor del buscador */
@@ -58,7 +59,7 @@
 }
 
 </style>
-<body class="@yield('body-class')" style="--tenant-accent: {{ $tiendaMarca?->color_acento ?? '#3882F6' }}">
+<body class="@yield('body-class')" style="--tenant-accent: {{ $tiendaMarca?->color_acento ?? '#0066FF' }}">
 
   <!-- Theme Customization Structure Start -->
 <!-- <div class="theme-customization"> -->
@@ -186,8 +187,8 @@
           <iconify-icon icon="heroicons:bars-3-solid" class="icon"></iconify-icon>
         </button>
         <div class="rocco-page-context d-none d-md-flex">
-          <span class="rocco-page-context__eyebrow">{{ $tiendaMarca?->nombre ?? 'Roccocode' }}</span>
-          <span class="rocco-page-context__title">Gestión empresarial</span>
+          <span class="rocco-page-context__eyebrow">KobraYa</span>
+          <span class="rocco-page-context__title">{{ $tiendaMarca?->nombre ?? 'Gestión empresarial' }}</span>
         </div>
         {{-- <form class="navbar-search">
           <input type="text" name="search" placeholder="Search">
@@ -228,6 +229,7 @@
               class="py-12 px-16 radius-8 bg-primary-50 mb-16 d-flex align-items-center justify-content-between gap-2">
               <div>
                 <h6 class="text-lg text-primary-light fw-semibold mb-2">{!! Auth::user()->name !!}</h6>
+                <small class="text-secondary-light">{{ Auth::user()->esSuperadministrador() ? 'Superadministrador · Todos los negocios' : (Auth::user()->administraEmpresa((int) session('empresa_actual')) ? 'Administrador de empresa' : 'Usuario de empresa') }}</small>
                 {{-- <span class="text-secondary-light fw-medium text-sm">Admin</span> --}}
               </div>
               <button type="button" class="hover-text-danger">
@@ -304,6 +306,6 @@
 @stack('scripts')
 <script type="application/json" id="rocco-restricciones">@json(\App\Services\PermisosModulos::restriccionesVisuales(auth()->user()))</script>
 <script src="{{ asset('assets/js/accesos-operativos.js') }}?v={{ filemtime(public_path('assets/js/accesos-operativos.js')) }}"></script>
-<footer class="rocco-powered-by">Powered by <strong>Roccocode</strong></footer>
+<footer class="rocco-powered-by">KobraYa · Desarrollado por <strong>Roccocode</strong></footer>
 </body>
 </html>

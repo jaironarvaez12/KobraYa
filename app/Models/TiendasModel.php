@@ -50,6 +50,10 @@ class TiendasModel extends Model
 
     public function scopeAsignadasA(Builder $query, User $usuario): Builder
     {
+        if ($usuario->esSuperadministrador()) {
+            return $query;
+        }
+
         return $query->whereHas('usuarios', fn (Builder $usuarios) => $usuarios
             ->whereKey($usuario->getKey())->where('usuarios_tiendas.activo', 'SI'));
     }

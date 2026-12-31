@@ -1,6 +1,6 @@
 <header class="navbar-header rocco-pos-header rocco-pos-header--compact">
     <div class="rocco-mesa-heading">
-        <a href="{{ route($esRestaurante ? 'restaurante.index' : 'inicio') }}" class="rocco-mesa-back" aria-label="{{ $esRestaurante ? 'Volver a mesas' : 'Volver al inicio' }}" title="{{ $esRestaurante ? 'Volver a mesas' : 'Volver al inicio' }}">←</a>
+        <a href="{{ route($esRestaurante ? 'restaurante.index' : 'inicio') }}" class="rocco-mesa-back" aria-label="{{ $esRestaurante ? 'Volver a mesas' : 'Volver al inicio' }}" title="{{ $esRestaurante ? 'Volver a mesas' : 'Volver al inicio' }}"><img src="{{ asset('assets/images/kobraya/simbolo.svg') }}" alt="" width="24" height="24"></a>
         <div><span class="rocco-mesa-zone">{{ $cuentaMesa ? $cuentaMesa->mesa->zona : ($esRestaurante ? 'Restaurante' : 'Ventas') }}</span><h1 title="{{ $cuentaMesa?->nombre ?? 'Venta de mostrador' }}">{{ $cuentaMesa?->nombre ?? 'Mostrador' }}</h1></div>
     </div>
     <div class="rocco-pos-toolbar"><div class="rocco-pos-toolbar__fields {{ !$cuentaMesa ? 'rocco-pos-fields--counter' : '' }}">

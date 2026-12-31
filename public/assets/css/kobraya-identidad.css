@@ -1,0 +1,85 @@
+/* KobraYa · Tu negocio, más fácil. Paleta oficial de la plataforma. */
+:root {
+    --kobraya-navy: #0a1f44;
+    --kobraya-blue: #0066ff;
+    --kobraya-cyan: #00d8ff;
+    --primary-50: #edf5ff;
+    --primary-100: #dcecff;
+    --primary-200: #b8d8ff;
+    --primary-500: #0066ff;
+    --primary-600: #0066ff;
+    --primary-700: #0052cc;
+    --primary-800: #003d99;
+    --bs-primary: #0066ff;
+    --bs-primary-rgb: 0, 102, 255;
+    --rocco-gradient: linear-gradient(115deg, #0066ff, #0052cc);
+}
+.kobraya-brand { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; color: #0a1f44; vertical-align: middle; line-height: 1; }
+.kobraya-brand > img { width: 43px; height: 42px; object-fit: contain; flex: 0 0 auto; }
+.kobraya-brand__copy { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.kobraya-brand__name { font: 750 29px/1 "Inter", "Segoe UI", sans-serif; letter-spacing: -1.3px; white-space: nowrap; }
+.kobraya-brand__name strong { color: #0066ff; font-weight: inherit; }
+.kobraya-brand__copy > small { font: 500 10px/1.3 "Inter", "Segoe UI", sans-serif; letter-spacing: .02em; color: #64748b; }
+.kobraya-brand--light { color: #fff; }
+.kobraya-brand--light .kobraya-brand__name strong { color: #00d8ff; }
+.kobraya-brand--light .kobraya-brand__copy > small { color: #b2c9e8; }
+.sidebar, .saas-sidebar { background: radial-gradient(ellipse at 0 0, #0b3767, transparent 40%), #0a1f44; }
+.sidebar-logo.rocco-sidebar-brand { min-height: 88px; padding: 20px 22px; }
+.sidebar .kobraya-brand { gap: 11px; }
+.sidebar .kobraya-brand__name { font-size: 27px; }
+.sidebar-menu > li > a:hover, .sidebar-menu > li > a.active-page, .sidebar-menu > li.dropdown.open > a { background: rgba(0,102,255,.16) !important; border-color: rgba(0,216,255,.16) !important; }
+.sidebar-menu .sidebar-submenu li a.active-page, .saas-sidebar nav a.active { background: #0066ff !important; color: #fff !important; box-shadow: 0 5px 16px rgba(0,102,255,.2); }
+.sidebar-menu .sidebar-submenu li a.active-page::before { background: #00d8ff !important; }
+.rocco-store-panel { background: rgba(255,255,255,.045) !important; border-color: rgba(182,213,255,.15) !important; }
+.rocco-store-panel .select-on-primary { background-color: #0a254e !important; }
+.dashboard-main-body { background-image: radial-gradient(ellipse at 100% 0, rgba(0,102,255,.035), transparent 35%); }
+.btn-primary, .rocco-primary-btn, .rocco-pos-pay { background: linear-gradient(115deg,#0066ff,#0052cc) !important; border-color: #0066ff !important; box-shadow: 0 6px 16px rgba(0,102,255,.14); }
+.btn-primary:hover, .rocco-primary-btn:hover { background: #0052cc !important; border-color: #0052cc !important; box-shadow: 0 8px 18px rgba(0,102,255,.22); }
+.btn-outline-primary { --bs-btn-color: #0066ff; --bs-btn-border-color: #0066ff; --bs-btn-hover-bg: #0066ff; --bs-btn-hover-border-color: #0066ff; --bs-btn-active-bg: #0052cc; }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid #00a3c2; outline-offset: 3px; }
+.form-control:focus, .form-select:focus { border-color: #0066ff !important; box-shadow: 0 0 0 3px rgba(0,102,255,.12) !important; }
+.rocco-country-badge { background: #effaff; border-color: #bae7f5; color: #075b82; }
+.rocco-powered-by { position: static; padding: 14px 24px; text-align: right; font-size: 10px; }
+.rocco-powered-by strong { color: #0066ff; }
+.saas-brand .kobraya-brand { display: inline-flex; flex-direction: row; font-size: inherit; }
+.saas-brand .kobraya-brand__copy { display: flex; }
+.saas-brand .kobraya-brand__name { display: block; font-size: 28px; }
+.saas-brand .kobraya-brand__name strong { display: inline; }
+.saas-brand .kobraya-brand__copy > small { text-transform: none; letter-spacing: .02em; }
+.rocco-auth-root, .rocco-auth-page { height: auto; min-height: 100%; overflow: auto; }
+.rocco-auth { min-height: 100dvh; height: auto; overflow: visible; background: #f6f9ff; }
+.rocco-auth__brand, .rocco-auth__form-side { min-height: 100dvh; height: auto; }
+.rocco-auth__brand { background: radial-gradient(ellipse at 0 0, #e3f9ff, transparent 55%), linear-gradient(145deg,#f8fbff,#e9f1ff); border-right: 1px solid #dce8f7; color: #0a1f44; padding: clamp(32px,5vw,80px); }
+.rocco-auth__brand::before { border: 0; background: linear-gradient(145deg,#00d8ff,#0066ff); opacity: .1; left: auto; top: -250px; right: -240px; width: 680px; height: 680px; }
+.rocco-auth__brand::after { border: 0; background: linear-gradient(135deg,#00d8ff,#0066ff); opacity: .13; right: -100px; bottom: -440px; height: 600px; width: 900px; transform: rotate(-22deg); }
+.kobraya-auth-logo { position: relative; z-index: 1; margin-bottom: 28px; }
+.kobraya-auth-logo > img { width: clamp(60px,7vw,106px); height: auto; }
+.kobraya-auth-logo .kobraya-brand__name { font-size: clamp(42px,5.4vw,76px); letter-spacing: -.055em; }
+.rocco-auth__brand-copy { max-width: 560px; }
+.rocco-auth__brand-copy h1 { color: #0a1f44; font: 750 clamp(32px,3.2vw,48px)/1.14 "Inter","Segoe UI",sans-serif; letter-spacing: -.045em; }
+.rocco-auth__brand-copy p { color: #536c90; font-size: 15px; line-height: 1.7; max-width: 470px; margin-inline: auto; }
+.rocco-auth__feature { background: rgba(255,255,255,.75); border-color: #d5e4f7; color: #304c75; border-radius: 9px; font-size: 12px; }
+.rocco-auth__feature iconify-icon { color: #0066ff; }
+.kobraya-auth-credit { position: relative; z-index: 1; color: #5f7696; font-size: 12px; margin: 30px 0 0; }
+.kobraya-auth-credit strong { color: #0a1f44; letter-spacing: .035em; }
+.rocco-auth__form-side { padding: 36px; background: #fff; }
+.rocco-login-card { max-width: 440px; border: 0; border-radius: 0; padding: 16px 8px; box-shadow: none; }
+.rocco-login-card > .kobraya-brand { margin-bottom: 32px; }
+.rocco-login-card .form-control { background: #f8faff !important; }
+.rocco-login-security { color: #6c7f99; margin-top: 24px; }
+.rocco-onboarding-page { background: radial-gradient(ellipse at 0 0,#e9faff,transparent 50%),#f5f8ff; }
+.rocco-onboarding-heading .kobraya-brand { flex: 0 0 auto; }
+.rocco-onboarding-heading .kobraya-brand > img { width: 48px; height: 45px; background: none; border-radius: 0; }
+.rocco-onboarding-heading .kobraya-brand__name { font-size: 27px; }
+.kobraya-branch-heading { margin-bottom: 28px; }
+.kobraya-branch-heading .kobraya-brand { margin-bottom: 24px; }
+.rocco-mesa-back > img { height: 24px; width: 24px; object-fit: contain; }
+.rocco-onboarding-heading > div { flex: 1; min-width: 0; }
+.license-lock-logo { border-radius: 0; background: #fff; }
+@media(max-width:1199px) { .sidebar .kobraya-brand__name { font-size: 24px; } .sidebar .kobraya-brand > img { width: 36px; } }
+@media(max-width:991px) { .rocco-auth__form-side { min-height: 100dvh; padding: 28px 22px; } .rocco-login-card { max-width: 440px; } }
+@media(max-width:600px) { .rocco-onboarding-heading { flex-wrap: wrap; gap: 20px; } .rocco-onboarding-heading > div { width: 100%; } .rocco-powered-by { padding: 12px 16px; } }
+@media print { .rocco-powered-by { display: none; } }
+.kobraya-global-access{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px;margin:0 0 24px;border:1px solid #d4e5ff;border-radius:16px;background:linear-gradient(115deg,#f0f7ff,#fff)}
+.kobraya-global-access>div>span{display:block;font-size:10px;font-weight:750;color:#0066ff;letter-spacing:.1em;margin-bottom:6px}.kobraya-global-access strong{font-size:16px;color:#0a1f44}.kobraya-global-access p{font-size:12px;color:#64748b;line-height:1.6;margin:6px 0 0;max-width:600px}.kobraya-global-access nav{display:flex;flex-direction:column;gap:8px;flex:none}.kobraya-global-access nav a{font-size:12px;color:#0052cc;font-weight:650}
+@media(max-width:767px){.kobraya-global-access{align-items:stretch;flex-direction:column;padding:18px;gap:16px}.kobraya-global-access nav{flex-direction:row;flex-wrap:wrap;gap:12px}}

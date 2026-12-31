@@ -35,7 +35,7 @@
 .thermal-print-page{margin:0;padding:0;background:white}
 .rocco-ticket-page{margin:0;background:#f3f6fb;color:#101c31;font:14px/1.5 Arial,Helvetica,sans-serif}
 .rocco-ticket-page__topbar{max-width:840px;margin:24px auto 0;padding:20px 24px;background:white;border:1px solid #dce5f1;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-sizing:border-box}
-.rocco-ticket-page__eyebrow{font-size:11px;letter-spacing:.08em;color:#3882f6;font-weight:700;text-transform:uppercase}
+.rocco-ticket-page__eyebrow{font-size:11px;letter-spacing:.08em;color:#0066ff;font-weight:700;text-transform:uppercase}
 .rocco-ticket-page__topbar h1{font-size:21px;line-height:1.3;margin:4px 0}
 .rocco-ticket-page__topbar p{font-size:12px;color:#64748b;margin:0}
 .rocco-ticket-page__controls{display:flex;gap:9px;align-items:center;white-space:nowrap}

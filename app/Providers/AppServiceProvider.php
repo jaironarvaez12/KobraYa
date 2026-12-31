@@ -3,10 +3,11 @@
 namespace App\Providers;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Auth;
-use App\Models\Usuarios_TiendasModel;
 use App\Models\Moneda;
 use App\Models\TiendasModel;
 use App\Models\Suscripcion;
+use App\Models\User;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\ServiceProvider;
 
@@ -25,17 +26,17 @@ class AppServiceProvider extends ServiceProvider
      */
    public function boot(): void
 {
+    Gate::before(fn (User $usuario) => $usuario->esSuperadministrador() ? true : null);
+
     View::composer('*', function ($view) {
         if (Auth::check()) {
-            $tiendasUsuario = Usuarios_TiendasModel::with('tienda.empresa')
-                ->where('id_usuario', Auth::id())
-                ->where('activo', 'SI')
-                ->get()
+            $tiendasUsuario = TiendasModel::asignadasA(Auth::user())->with('empresa')
+                ->orderBy('nombre')->get()
                 ->map(fn ($r) => [
-                    'id'     => $r->tienda?->id_tienda,
-                    'nombre' => $r->tienda?->nombre,
-                    'empresa_id' => $r->tienda?->id_empresa,
-                    'empresa' => $r->tienda?->empresa?->nombre,
+                    'id'     => $r->id_tienda,
+                    'nombre' => $r->nombre,
+                    'empresa_id' => $r->id_empresa,
+                    'empresa' => $r->empresa?->nombre,
                 ])
                 ->filter(fn ($t) => $t['id']) // por si hay asignaciones huérfanas
                 ->values();

@@ -3,18 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Configurar empresa - Roccocode</title>
-    <link rel="icon" type="image/png" href="{{ asset('assets/images/roccocode-brand.png') }}">
+    <title>Configurar empresa · KobraYa</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('assets/images/kobraya/simbolo.svg') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/remixicon.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/lib/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/roccocode-theme.css') }}?v={{ filemtime(public_path('assets/css/roccocode-theme.css')) }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/kobraya-theme.css') }}?v={{ filemtime(public_path('assets/css/kobraya-theme.css')) }}">
+<link rel="stylesheet" href="{{ asset('assets/css/kobraya-identidad.css') }}?v={{ filemtime(public_path('assets/css/kobraya-identidad.css')) }}">
 </head>
 <body class="rocco-onboarding-page">
     <main class="container py-40">
         <div class="rocco-onboarding-shell mx-auto">
             <div class="rocco-onboarding-heading">
-                <img src="{{ asset('assets/images/roccocode-brand.png') }}" alt="Roccocode">
+                <x-marca-kobraya :lema="true" />
                 <div>
                     <span class="rocco-eyebrow">PRIMEROS PASOS</span>
                     <h2 class="mb-8">Configure su empresa</h2>

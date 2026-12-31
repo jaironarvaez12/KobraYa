@@ -29,7 +29,7 @@ class IdentidadTiendaController extends Controller
             'logo' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:2048', 'dimensions:min_width=64,min_height=64,max_width=2400,max_height=2400'],
             'logo_oscuro' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:2048', 'dimensions:min_width=64,min_height=64,max_width=2400,max_height=2400'],
             'favicon' => ['nullable', 'image', 'mimes:png', 'max:512', 'dimensions:min_width=32,min_height=32,max_width=512,max_height=512'],
-        ], ['color_acento.regex' => 'Usa un color hexadecimal válido, por ejemplo #3882F6.']);
+        ], ['color_acento.regex' => 'Usa un color hexadecimal válido, por ejemplo #0066FF.']);
 
         $tienda = $this->tiendaActual($request);
         DB::transaction(function () use ($request, $datos, $tienda) {
@@ -44,7 +44,7 @@ class IdentidadTiendaController extends Controller
 
             $tienda->fill(array_merge([
                 'nombre' => trim($datos['nombre']),
-                'color_acento' => strtoupper($datos['color_acento'] ?: '#3882F6'),
+                'color_acento' => strtoupper($datos['color_acento'] ?: '#0066FF'),
                 'telefono' => trim($datos['telefono']),
                 'correo' => $datos['correo'] ?: null,
                 'direccion' => trim($datos['direccion']),

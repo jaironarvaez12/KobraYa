@@ -8,7 +8,7 @@
 .sale-detail-panel__header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid #edf1f7}
 .sale-detail-panel__header>span{font-size:11px;color:#7a889b;white-space:nowrap}
 .sale-detail-customer{display:flex;align-items:center;gap:14px;padding:18px 20px}
-.sale-detail-avatar{display:grid;place-items:center;flex:none;width:42px;height:42px;color:#3882f6;background:#eff5ff;border-radius:12px}
+.sale-detail-avatar{display:grid;place-items:center;flex:none;width:42px;height:42px;color:#0066FF;background:#eff5ff;border-radius:12px}
 .sale-detail-avatar svg{width:21px;height:21px}
 .sale-detail-customer__body{min-width:0;flex:1;overflow-wrap:anywhere}
 .sale-detail-customer__body h2{font-size:11px!important;color:#7a889b;font-weight:500;margin:0 0 3px}

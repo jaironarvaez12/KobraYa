@@ -137,6 +137,10 @@ class User extends Authenticatable
 
     public function administraEmpresa(?int $empresaId, bool $incluyeGerente = false): bool
     {
+        if ($empresaId && $this->esSuperadministrador()) {
+            return true;
+        }
+
         if (! $empresaId || ! $this->hasAnyRole($incluyeGerente ? ['administrador', 'gerente'] : ['administrador'])) {
             return false;
         }

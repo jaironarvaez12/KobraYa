@@ -28,6 +28,11 @@ class TiendaActualController
             'empresa_actual' => $tienda->id_empresa,
         ]);
 
+        if ($request->input('destino') === 'usuarios' && $request->user()->administraEmpresa($tienda->id_empresa)) {
+            return redirect()->route('usuarios.index', ['alcance' => 'empresa'])
+                ->with('success', 'Gestionando el equipo de '.$tienda->nombre.'.');
+        }
+
         $destino = $request->input('destino') === 'almacenes' && $request->user()->hasRole('administrador')
             ? 'almacenes.index' : 'inicio';
 

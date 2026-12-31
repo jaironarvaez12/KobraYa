@@ -441,7 +441,9 @@ class SaasPlatformTest extends TestCase
         $this->superadmin->assignRole('administrador');
         $this->superadmin->forceFill(['id_empresa' => 1])->save();
         $this->actingAs($this->superadmin->fresh());
-        $this->withSession(['tienda_actual' => 1])->get(route('usuarios.index'))->assertRedirect(route('plataforma.usuarios.index'));
+        $this->withSession(['tienda_actual' => 1])->get(route('usuarios.index'))->assertOk()
+            ->assertViewHas('desdeErp', true)->assertSee($ajeno->email)
+            ->assertSee('Todas las tiendas y locales')->assertSee(route('inicio'));
         $this->get(route('usuarios.index', ['alcance' => 'empresa']))->assertOk()->assertSee($this->empleado->email)->assertDontSee($ajeno->email);
     }
 
@@ -454,6 +456,53 @@ class SaasPlatformTest extends TestCase
             ->assertSee($this->empleado->email)->assertDontSee($ajeno->email)->assertDontSee($this->superadmin->email);
         $this->actingAs($this->empleado)->get(route('plataforma.usuarios.index'))->assertForbidden();
         $this->delete(route('usuarios.destroy', $ajeno))->assertForbidden();
+    }
+
+    public function test_superadministrador_sin_asignaciones_puede_abrir_todos_los_negocios_desde_el_erp(): void
+    {
+        $ajeno = User::factory()->create(['id_empresa' => 2, 'activo' => 'SI']);
+        $ajeno->assignRole('vendedor');
+        $this->asignar($ajeno, 2, 3);
+        $this->assertTrue($this->superadmin->roles->isEmpty());
+        $this->assertTrue(\Illuminate\Support\Facades\Gate::forUser($this->superadmin)->allows('editar.iva'));
+        $this->assertDatabaseMissing('usuarios_tiendas', ['id_usuario' => $this->superadmin->id]);
+
+        $this->actingAs($this->superadmin)->get(route('tienda.seleccionar'))->assertOk()
+            ->assertSee('Tienda activa')->assertSee('Tienda vencida');
+        $this->post(route('cambiar.tienda'), ['tienda_id' => 2])->assertRedirect(route('inicio'))
+            ->assertSessionHas('tienda_actual', '2')->assertSessionHas('empresa_actual', 2);
+        $this->get(route('inicio'))->assertOk()->assertSee('Acceso a todos los negocios')
+            ->assertSee('Tienda vencida')->assertSee('Todas las tiendas y locales')->assertSee('Todos los usuarios');
+        $this->get(route('usuarios.index'))->assertOk()->assertViewHas('desdeErp', true)
+            ->assertSee($ajeno->email)->assertSee($this->empleado->email);
+        $this->get(route('usuarios.index', ['alcance' => 'empresa']))->assertOk()
+            ->assertSee($ajeno->email)->assertDontSee($this->empleado->email);
+        $this->get(route('usuarios.edit', $ajeno))->assertOk();
+        $this->delete(route('usuarios.destroy', $ajeno))->assertRedirect();
+        $this->assertSame('NO', $ajeno->fresh()->activo);
+        $this->assertSame('SI', $this->empleado->fresh()->activo);
+        $this->delete(route('usuarios.destroy', $this->superadmin))->assertForbidden();
+
+        // Revisar una tienda vencida no renueva ni cambia su licencia.
+        $this->assertTrue(Suscripcion::where('id_tienda', 2)->firstOrFail()->vence_en->isPast());
+        $this->assertDatabaseMissing('usuarios_tiendas', ['id_usuario' => $this->superadmin->id]);
+        $this->post(route('cambiar.tienda'), ['tienda_id' => 1, 'destino' => 'usuarios'])
+            ->assertRedirect(route('usuarios.index', ['alcance' => 'empresa']))
+            ->assertSessionHas('empresa_actual', 1);
+        $this->get(route('usuarios.edit', $ajeno))->assertNotFound();
+    }
+
+    public function test_administrador_de_empresa_no_hereda_acceso_global_ni_puede_cambiar_a_otro_negocio(): void
+    {
+        $this->actingAs($this->administrador)->withSession(['tienda_actual' => '1']);
+        $this->assertFalse(\Illuminate\Support\Facades\Gate::forUser($this->empleado)->allows('editar.iva'));
+        $this->get(route('inicio'))->assertOk()->assertSee('Gestionar usuarios')
+            ->assertDontSee('Acceso a todos los negocios')->assertDontSee('Todas las tiendas y locales');
+        $this->get(route('tienda.seleccionar'))->assertOk()
+            ->assertSee('Tienda activa')->assertDontSee('Tienda vencida');
+        $this->post(route('cambiar.tienda'), ['tienda_id' => 2, 'destino' => 'usuarios'])->assertForbidden();
+        $this->get(route('usuarios.index', ['alcance' => 'todos']))->assertOk()
+            ->assertDontSee($this->superadmin->email)->assertDontSee('Listado general de usuarios');
     }
 
     public function test_superadministrator_can_update_a_plan(): void

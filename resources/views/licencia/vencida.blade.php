@@ -1,6 +1,9 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acceso temporalmente deshabilitado</title><link rel="stylesheet" href="{{ asset('assets/css/lib/bootstrap.min.css') }}"><link rel="stylesheet" href="{{ asset('assets/css/roccocode-theme.css') }}?v={{ filemtime(public_path('assets/css/roccocode-theme.css')) }}"></head>
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acceso temporalmente deshabilitado</title><link rel="stylesheet" href="{{ asset('assets/css/lib/bootstrap.min.css') }}"><link rel="stylesheet" href="{{ asset('assets/css/kobraya-theme.css') }}?v={{ filemtime(public_path('assets/css/kobraya-theme.css')) }}">
+<link rel="stylesheet" href="{{ asset('assets/css/kobraya-identidad.css') }}?v={{ filemtime(public_path('assets/css/kobraya-identidad.css')) }}">
+</head>
+
 <body class="license-lock-screen"><main class="license-lock-card">
-  <img src="{{ asset('assets/images/roccocode-brand.png') }}" alt="Roccocode" class="license-lock-logo">
+  <img src="{{ asset('assets/images/kobraya/simbolo.svg') }}" alt="KobraYa" class="license-lock-logo">
   <span class="license-lock-icon">!</span>
   @if(Auth::user()->administraEmpresa(session('empresa_actual'), incluyeGerente: true))
     <p class="eyebrow">LICENCIA DE {{ mb_strtoupper($tiendaMarca?->nombre ?? 'LA TIENDA') }}</p><h1>{{ $suscripcion ? 'El acceso de esta sucursal está deshabilitado' : 'Sucursal pendiente de activación' }}</h1><p>{{ $suscripcion ? 'Contacta con el proveedor para revisar el estado de tu licencia.' : 'Plataforma debe asignar una prueba o registrar el primer pago para habilitar la operación.' }}</p>
@@ -11,5 +14,5 @@
   @endif
   @if(!empty($tiendasUsuario) && count($tiendasUsuario)>1)<a class="btn btn-outline-primary w-100 mt-2" href="{{ route('tienda.seleccionar') }}">Cambiar de tienda</a>@endif
   <form method="POST" action="{{ route('logout') }}" class="mt-2">@csrf<button class="btn btn-outline-secondary w-100">Cerrar sesión</button></form>
-  <small>Powered by Roccocode</small>
+  <small>KobraYa · Desarrollado por Roccocode</small>
 </main></body></html>

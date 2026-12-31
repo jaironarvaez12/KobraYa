@@ -13,6 +13,6 @@ class MarcaTienda
             return 'data:'.$mime.';base64,'.base64_encode(Storage::disk('local')->get($ruta));
         }
 
-        return $ruta ? asset($ruta) : asset('assets/images/roccocode-brand.png');
+        return $ruta ? asset($ruta) : asset('assets/images/kobraya/simbolo.svg');
     }
 }

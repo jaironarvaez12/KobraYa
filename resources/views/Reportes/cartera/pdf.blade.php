@@ -4,7 +4,7 @@
     @page { margin: 30px; }
     body { font-family: DejaVu Sans, sans-serif; color: #0f172a; font-size: 10px; }
     h1 { font-size: 19px; margin: 0 0 8px; } h2 { font-size: 14px; } p { margin: 5px 0; }
-    .muted, small { color: #64748b; } .heading { border-bottom: 2px solid #3882f6; padding-bottom: 12px; margin-bottom: 16px; }
+    .muted, small { color: #64748b; } .heading { border-bottom: 2px solid #0066FF; padding-bottom: 12px; margin-bottom: 16px; }
     table { border-collapse: collapse; width: 100%; margin-top: 16px; } th { background: #eef2f7; text-align: left; }
     th, td { padding: 8px 6px; border-bottom: 1px solid #dbe3ed; } tr { page-break-inside: avoid; }
     .text-end { text-align: right; } .fw-semibold { font-weight: bold; } .text-danger-600 { color: #b91c1c; }

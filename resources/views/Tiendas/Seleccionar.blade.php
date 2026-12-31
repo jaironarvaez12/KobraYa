@@ -3,12 +3,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Elegir sucursal · Roccocode</title>
+    <title>Elegir sucursal · KobraYa</title>
     <link rel="stylesheet" href="{{ asset('assets/css/lib/bootstrap.min.css') }}">
+<link rel="icon" href="{{ asset('assets/images/kobraya/simbolo.svg') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/kobraya-theme.css') }}?v={{ filemtime(public_path('assets/css/kobraya-theme.css')) }}">
+<link rel="stylesheet" href="{{ asset('assets/css/kobraya-identidad.css') }}?v={{ filemtime(public_path('assets/css/kobraya-identidad.css')) }}">
 </head>
 <body class="bg-light">
 <main class="container py-5" style="max-width: 42rem">
-    <h1 class="h3">Elige una sucursal</h1>
+    <header class="kobraya-branch-heading"><x-marca-kobraya :lema="true" /><h1 class="h3">Elige una sucursal</h1></header>
     <p class="text-muted">Selecciona la empresa y la sede donde vas a trabajar.</p>
     @foreach($empresas as $sucursales)
         <section class="card mb-3">

@@ -23,17 +23,27 @@
 <div class="dashboard-main-body rocco-home rocco-workspace">
     <header class="rocco-home__heading">
         <div>
-            <span>{{ $tiendaMarca?->nombre ?? 'Roccocode' }}</span>
+            <span>{{ $tiendaMarca?->nombre ?? 'KobraYa' }}</span>
             <h1>Tu negocio de un vistazo</h1>
             <p>Hola, {{ auth()->user()->name }}. ¿Qué quieres hacer hoy?</p>
         </div>
         <div class="d-flex flex-wrap align-items-center gap-2">
+            @if(auth()->user()->administraEmpresa((int) session('empresa_actual')))
+                <a href="{{ route('usuarios.index') }}" class="btn btn-outline-primary"><iconify-icon icon="solar:users-group-rounded-outline" aria-hidden="true"></iconify-icon> Gestionar usuarios</a>
+            @endif
             <span class="rocco-home__date">
                 <iconify-icon icon="solar:calendar-date-outline" aria-hidden="true"></iconify-icon>
                 {{ $fechaLocal->format('d/m/Y') }}
             </span>
         </div>
     </header>
+
+    @if(auth()->user()->esSuperadministrador())
+        <section class="kobraya-global-access" aria-label="Administración global">
+            <div><span>SUPERADMINISTRADOR</span><strong>Acceso a todos los negocios</strong><p>Selecciona cualquier sucursal para revisar su operación. El resumen inferior corresponde a la sucursal activa.</p></div>
+            <nav aria-label="Gestión de plataforma"><a href="{{ route('empresas.index') }}">Empresas y sucursales →</a><a href="{{ route('plataforma.tiendas.index') }}">Tiendas y licencias →</a><a href="{{ route('usuarios.index') }}">Todos los usuarios →</a></nav>
+        </section>
+    @endif
 
     @if ($alertasCierre)
         <div class="rocco-cash-alert" role="status"><i class="ri-error-warning-line" aria-hidden="true"></i><div><strong>{{ $alertasCierre }} {{ $alertasCierre === 1 ? 'cierre con diferencias' : 'cierres con diferencias' }}</strong><p>Hay faltantes o sobrantes de efectivo pendientes de revisión.</p></div><a href="{{ route('cierres-caja.index', ['revision' => 'PENDIENTE']) }}" class="btn btn-outline-danger">Revisar cierres</a></div>

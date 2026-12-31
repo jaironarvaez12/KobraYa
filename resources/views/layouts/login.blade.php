@@ -3,27 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0f172a">
-    <title>{{ config('app.name') }} - Iniciar sesión</title>
-    <link rel="icon" type="image/png" href="{{ asset('assets/images/roccocode-brand.png') }}">
+    <meta name="theme-color" content="#0A1F44">
+    <title>KobraYa · Iniciar sesión</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('assets/images/kobraya/simbolo.svg') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/remixicon.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/lib/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/roccocode-theme.css') }}?v={{ filemtime(public_path('assets/css/roccocode-theme.css')) }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/kobraya-theme.css') }}?v={{ filemtime(public_path('assets/css/kobraya-theme.css')) }}">
+<link rel="stylesheet" href="{{ asset('assets/css/kobraya-identidad.css') }}?v={{ filemtime(public_path('assets/css/kobraya-identidad.css')) }}">
 </head>
 <body class="rocco-auth-page">
     <main class="rocco-auth row g-0">
         <section class="rocco-auth__brand col-lg-7 d-none d-lg-flex flex-column align-items-center justify-content-center">
-            <img src="{{ asset('assets/images/roccocode-brand.png') }}" class="rocco-auth__logo" alt="Roccocode, tecnología, desarrollo e innovación">
+            <x-marca-kobraya class="kobraya-auth-logo" />
 
             <div class="rocco-auth__brand-copy text-center mt-24">
                 <span class="rocco-auth__feature mb-16">
                     <iconify-icon icon="solar:shield-check-outline"></iconify-icon>
-                    Plataforma administrativa segura
+                    Sistema de gestión empresarial
                 </span>
-                <h1>Control inteligente para hacer crecer tu negocio.</h1>
+                <h1>Tu negocio, más fácil.</h1>
                 <p class="mt-16 mb-24">
-                    Ventas, compras, inventario y finanzas en una experiencia creada para la gestión empresarial venezolana.
+                    Ventas, inventario, compras y finanzas, conectados en un solo lugar para que tengas el control de tu negocio.
                 </p>
                 <div class="d-flex flex-wrap justify-content-center gap-2">
                     <span class="rocco-auth__feature"><iconify-icon icon="solar:document-text-outline"></iconify-icon> Facturación venezolana</span>
@@ -31,17 +32,12 @@
                     <span class="rocco-auth__feature"><iconify-icon icon="solar:wallet-money-outline"></iconify-icon> Caja y tesorería</span>
                 </div>
             </div>
+            <p class="kobraya-auth-credit">Desarrollado por <strong>ROCCOCODE</strong></p>
         </section>
 
         <section class="rocco-auth__form-side col-lg-5 col-12">
             <div class="rocco-login-card">
-                <div class="d-flex align-items-center gap-3 mb-32">
-                    <img src="{{ asset('assets/images/roccocode-brand.png') }}" class="rocco-login-card__mini-logo" alt="Logo de Roccocode">
-                    <div>
-                        <span class="text-sm text-secondary-light">Bienvenido a</span>
-                        <h4 class="mb-0">Rocco<span class="rocco-gradient-text">code</span></h4>
-                    </div>
-                </div>
+                <x-marca-kobraya :lema="true" />
 
                 <div class="mb-28">
                     <h5 class="mb-8">Inicia sesión</h5>
@@ -104,7 +100,7 @@
 
                 <div class="rocco-login-security">
                     <iconify-icon icon="solar:shield-keyhole-outline"></iconify-icon>
-                    Acceso protegido · Roccocode {{ now()->year }}
+                    KobraYa · Acceso protegido · {{ now()->year }}
                 </div>
             </div>
         </section>

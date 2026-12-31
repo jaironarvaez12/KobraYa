@@ -25,7 +25,7 @@ class UsuariosController extends Controller
     public function index()
     {
         if (Auth::user()->esSuperadministrador() && request('alcance') !== 'empresa') {
-            return redirect()->route('plataforma.usuarios.index');
+            return app(\App\Http\Controllers\Saas\UsuariosController::class)->index(request());
         }
         $usuarios = User::query()
             ->where(fn (Builder $query) => $query->whereKey(Auth::id())

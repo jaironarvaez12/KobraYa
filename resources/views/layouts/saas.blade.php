@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Roccocode SaaS · @yield('titulo')</title>
-  <link rel="icon" href="{{ asset('assets/images/roccocode-brand.png') }}">
+  <title>KobraYa · Plataforma · @yield('titulo')</title>
+  <link rel="icon" href="{{ asset('assets/images/kobraya/simbolo.svg') }}">
   <link rel="stylesheet" href="{{ asset('assets/css/remixicon.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/css/lib/bootstrap.min.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
-  <link rel="stylesheet" href="{{ asset('assets/css/roccocode-theme.css') }}?v={{ filemtime(public_path('assets/css/roccocode-theme.css')) }}">
+  <link rel="stylesheet" href="{{ asset('assets/css/kobraya-theme.css') }}?v={{ filemtime(public_path('assets/css/kobraya-theme.css')) }}">
+<link rel="stylesheet" href="{{ asset('assets/css/kobraya-identidad.css') }}?v={{ filemtime(public_path('assets/css/kobraya-identidad.css')) }}">
 </head>
 <body class="saas-shell @yield('body-class')">
   <aside class="saas-sidebar">
     <a href="{{ route('plataforma.inicio') }}" class="saas-brand">
-      <img src="{{ asset('assets/images/roccocode-brand.png') }}" alt="Roccocode">
-      <span><strong>Roccocode</strong><small>Administración SaaS</small></span>
+      <x-marca-kobraya variante="clara" :lema="true" />
     </a>
     <nav>
       <a href="{{ route('plataforma.inicio') }}" class="{{ request()->routeIs('plataforma.inicio') ? 'active' : '' }}"><i class="ri-dashboard-line"></i> Resumen</a>
@@ -30,7 +30,7 @@
   </aside>
   <main class="saas-main">
     <header class="saas-topbar">
-      <div><span class="eyebrow">PLATAFORMA ROCCOCODE</span><strong>@yield('cabecera', 'Administración')</strong></div>
+      <div><span class="eyebrow">PLATAFORMA KOBRAYA</span><strong>@yield('cabecera', 'Administración')</strong></div>
       <span class="saas-user">{{ Auth::user()->name }}</span>
     </header>
     <div class="saas-content">
