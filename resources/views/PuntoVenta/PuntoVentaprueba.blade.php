@@ -108,6 +108,7 @@
 <link rel="stylesheet" href="{{ asset('assets/css/ticket-termico.css') }}?v={{ filemtime(public_path('assets/css/ticket-termico.css')) }}">
 
 <link rel="stylesheet" href="{{ asset('assets/css/punto-venta-mesas.css') }}?v={{ filemtime(public_path('assets/css/punto-venta-mesas.css')) }}">
+@include('layouts.selects-estilos')
 </head>
 
 <body class="rocco-pos-page rocco-pos-page--compact">
@@ -296,6 +297,7 @@
   
  <!-- jQuery library js -->
 <script src="{{ asset('assets/js/lib/jquery-3.7.1.min.js') }}"></script>
+<script src="{{ asset('libraries/bower_components/select2/js/select2.full.min.js') }}"></script>
 <!-- Bootstrap js -->
 <script src="{{ asset('assets/js/lib/bootstrap.bundle.min.js') }}"></script>
 <!-- Apex Chart js -->
@@ -327,11 +329,7 @@
 
 
 <!-- jQuery (debes tener solo UNA versión en toda la página) -->
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="{{ asset('assets/factura/js/jquery.min.js') }}"></script>
 <!-- Select2 JS (DEBE ir después de jQuery) -->
-<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.full.min.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css">
 
 <script src="{{ asset('assets/factura/js/jspdf.min.js') }}"></script>
 <script src="{{ asset('assets/factura/js/html2canvas.min.js') }}"></script>
@@ -824,5 +822,6 @@ document.addEventListener('DOMContentLoaded', function () {
 @yield('scripts')
 @include('PuntoVenta.PuntoVentaCaja')
 @include('PuntoVenta.PuntoVentaCierreCaja')
+@include('layouts.selects-scripts')
 </body>
 </html>

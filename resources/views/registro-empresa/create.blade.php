@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/kobraya-theme.css') }}?v={{ filemtime(public_path('assets/css/kobraya-theme.css')) }}">
 <link rel="stylesheet" href="{{ asset('assets/css/kobraya-identidad.css') }}?v={{ filemtime(public_path('assets/css/kobraya-identidad.css')) }}">
+@include('layouts.selects-estilos')
 </head>
 <body class="rocco-onboarding-page">
 <main class="container py-40">
@@ -48,5 +49,6 @@
         </form>
     </div>
 </main>
+@include('layouts.selects-scripts')
 </body>
 </html>

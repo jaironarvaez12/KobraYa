@@ -155,7 +155,7 @@
           @endif
           <div class="rocco-store-panel__select">
             <iconify-icon icon="solar:shop-2-outline" aria-hidden="true"></iconify-icon>
-            <select id="tienda_id" name="tienda_id" class="form-select select-on-primary" onchange="this.form.submit()" aria-label="Cambiar sucursal activa">
+            <select id="tienda_id" name="tienda_id" class="form-select select-on-primary" onchange="this.form.submit()" aria-label="Cambiar sucursal activa" data-search-placeholder="Buscar empresa o sucursal">
               @foreach ($tiendasUsuario->groupBy('empresa_id') as $sucursales)
                 <optgroup label="{{ $sucursales->first()['empresa'] }}">
                   @foreach($sucursales as $t)

@@ -46,6 +46,7 @@
 <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/kobraya-theme.css') }}?v={{ filemtime(public_path('assets/css/kobraya-theme.css')) }}">
 <link rel="stylesheet" href="{{ asset('assets/css/kobraya-identidad.css') }}?v={{ filemtime(public_path('assets/css/kobraya-identidad.css')) }}">
+@include('layouts.selects-estilos')
 </head>
 <style>
 /* Contenedor del buscador */
@@ -271,6 +272,7 @@
   
  <!-- jQuery library js -->
 <script src="{{ asset('assets/js/lib/jquery-3.7.1.min.js') }}"></script>
+<script src="{{ asset('libraries/bower_components/select2/js/select2.full.min.js') }}"></script>
 <!-- Bootstrap js -->
 <script src="{{ asset('assets/js/lib/bootstrap.bundle.min.js') }}"></script>
 <!-- Apex Chart js -->
@@ -307,5 +309,6 @@
 <script type="application/json" id="rocco-restricciones">@json(\App\Services\PermisosModulos::restriccionesVisuales(auth()->user()))</script>
 <script src="{{ asset('assets/js/accesos-operativos.js') }}?v={{ filemtime(public_path('assets/js/accesos-operativos.js')) }}"></script>
 <footer class="rocco-powered-by">KobraYa · Desarrollado por <strong>Roccocode</strong></footer>
+@include('layouts.selects-scripts')
 </body>
 </html>

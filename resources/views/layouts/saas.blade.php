@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/css/kobraya-theme.css') }}?v={{ filemtime(public_path('assets/css/kobraya-theme.css')) }}">
 <link rel="stylesheet" href="{{ asset('assets/css/kobraya-identidad.css') }}?v={{ filemtime(public_path('assets/css/kobraya-identidad.css')) }}">
+@include('layouts.selects-estilos')
 </head>
 <body class="saas-shell @yield('body-class')">
   <aside class="saas-sidebar">
@@ -40,5 +41,6 @@
     </div>
   </main>
   <script src="{{ asset('assets/js/lib/bootstrap.bundle.min.js') }}"></script>
+@include('layouts.selects-scripts')
 </body>
 </html>

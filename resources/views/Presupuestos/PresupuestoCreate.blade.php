@@ -271,13 +271,10 @@
       var BuscarArticulos = "{{ url('buscararticulos') }}"; 
 </script>
 <script type="text/javascript" src="{{ asset('assets\js\Presupuesto.js') }}"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css">
 
 <!-- jQuery (debes tener solo UNA versión en toda la página) -->
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
 <!-- Select2 JS (DEBE ir después de jQuery) -->
-<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.full.min.js"></script>
 
 
 <script>

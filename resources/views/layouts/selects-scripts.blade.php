@@ -1,0 +1,1 @@
+<script src="{{ asset('assets/js/kobraya-selects.js') }}?v={{ filemtime(public_path('assets/js/kobraya-selects.js')) }}" data-jquery-src="{{ asset('assets/js/lib/jquery-3.7.1.min.js') }}" data-select2-src="{{ asset('libraries/bower_components/select2/js/select2.full.min.js') }}"></script>
